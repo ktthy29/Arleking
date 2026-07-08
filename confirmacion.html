@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arleking | Pedido confirmado</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="confirmacion-wrap" id="confirmacionContenido">
+      <!-- se rellena por JS -->
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ARK.mountLayout(null);
+
+      const params = new URLSearchParams(location.search);
+      const orderId = params.get('id');
+      const orden = ARK.getOrders().find(o => o.id === orderId);
+      const box = document.getElementById('confirmacionContenido');
+
+      if (!orden) {
+        box.innerHTML = `
+          <div class="icono">🛍️</div>
+          <h1>No encontramos ese pedido</h1>
+          <p>Revisa tu perfil para ver el historial de compras.</p>
+          <a href="index.html" class="btn" style="text-decoration:none;">Volver al inicio</a>`;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="icono">✅</div>
+        <h1>¡Gracias por tu compra!</h1>
+        <p>Tu pedido fue confirmado y será preparado para entrega a domicilio.</p>
+
+        <div class="detalle-pedido">
+          <p><b>N.º de pedido:</b> ${orden.id}</p>
+          <p><b>Entrega a:</b> ${ARK.escapeHTML(orden.direccion.nombre)} — ${ARK.escapeHTML(orden.direccion.telefono)}</p>
+          <p><b>Dirección:</b> ${ARK.escapeHTML(orden.direccion.direccion)}, ${ARK.escapeHTML(orden.direccion.ciudad)}</p>
+          <p><b>Método de pago:</b> ${ARK.escapeHTML(orden.metodoPago)} (Ref: ${ARK.escapeHTML(orden.referencia)})</p>
+          <ul>
+            ${orden.items.map(i => `<li>${ARK.escapeHTML(i.nombre)} × ${i.cantidad} — ${ARK.money(i.precioUnitario * i.cantidad)}</li>`).join('')}
+          </ul>
+          <p style="text-align:right;"><b>Total: ${ARK.money(orden.total)}</b></p>
+        </div>
+
+        <a href="index.html" class="btn" style="text-decoration:none; display:inline-block; margin-top:24px;">Volver al inicio</a>
+      `;
+    });
+  </script>
+</body>
+</html>

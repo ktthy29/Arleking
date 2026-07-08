@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arleking | Personaliza tu prenda</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="personalizador">
+
+      <div class="panel-preview">
+        <div class="preview-stage">
+          <div id="previewGarment"></div>
+          <div class="preview-overlay-text" id="previewTexto"></div>
+          <img class="preview-overlay-img" id="previewImagen" alt="Imagen personalizada">
+        </div>
+        <div class="preview-precio" id="previewPrecio">$18.00</div>
+      </div>
+
+      <div class="panel-form">
+        <h1>Personaliza tu Diseño</h1>
+        <p style="font-size:14px;color:#666;">Elige el tipo de prenda, color, talla, agrega un mensaje o sube tu propia imagen. La vista previa se actualiza al instante.</p>
+
+        <form id="formPersonalizar" onsubmit="return false;">
+
+          <label>Tipo de prenda</label>
+          <select id="selTipoPrenda">
+            <option value="hoodie">Hoodie</option>
+            <option value="sweater">Sweater</option>
+            <option value="crewneck">Crewneck</option>
+            <option value="tshirt">T-Shirt</option>
+          </select>
+
+          <label>Color</label>
+          <div class="color-swatches" id="colorSwatches"></div>
+
+          <div class="fila">
+            <div>
+              <label>Talla</label>
+              <select id="selTallaPers">
+                <option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option>
+              </select>
+            </div>
+            <div>
+              <label>Cantidad</label>
+              <input type="number" id="inpCantidadPers" value="1" min="1">
+            </div>
+          </div>
+
+          <label>Mensaje de texto (opcional)</label>
+          <input type="text" id="inpMensaje" maxlength="40" placeholder="Ej: buenas noches">
+
+          <label>Imagen personalizada (opcional)</label>
+          <input type="file" id="inpImagen" accept="image/*">
+
+          <div class="acciones">
+            <button type="button" class="secundario" id="btnAgregarCarritoPers">Agregar al carrito</button>
+          </div>
+
+          <div class="compartir-box">
+            <label class="checkbox">
+              <input type="checkbox" id="chkCompartir">
+              Compartir este diseño en la comunidad y ganar comisión por cada venta
+            </label>
+            <div class="campos" id="camposCompartir">
+              <label>Nombre del diseño</label>
+              <input type="text" id="inpNombreDiseno" placeholder="Ej: Hoodie Buenas Noches">
+              <label>Precio de venta al público</label>
+              <input type="number" id="inpPrecioDiseno" min="1" step="0.5">
+              <p style="font-size:12px;color:#666;margin-top:10px;">
+                Recibirás una comisión del <b>15%</b> por cada unidad que se venda de tu diseño.
+                Debes iniciar sesión para publicar.
+              </p>
+              <button type="button" id="btnPublicarDiseno" style="width:100%;">Publicar diseño en la comunidad</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/personalizar.js"></script>
+</body>
+</html>

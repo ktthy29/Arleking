@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arleking | Iniciar Sesión</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="auth-container">
+      <h1>Inicia sesión</h1>
+      <p style="text-align:center;">
+        ¿No tienes una cuenta?
+        <a href="register.html">Crear una cuenta</a>
+      </p>
+
+      <form id="formLogin">
+        <label>Correo electrónico</label>
+        <input type="email" id="loginEmail" required>
+
+        <label>Contraseña</label>
+        <input type="password" id="loginPassword" required>
+
+        <p class="forgot">
+          ¿Olvidaste tu contraseña? <a href="#">Cambiar contraseña</a>
+        </p>
+
+        <div class="error-msg" id="loginError"></div>
+
+        <button type="submit">Iniciar sesión</button>
+      </form>
+
+      <p style="text-align:center; margin-top:18px; font-size:12px; color:#888;">
+        Cuenta de prueba: demo@arleking.com / demo1234
+      </p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ARK.mountLayout(null);
+
+      if (ARK.currentUser()) {
+        location.href = 'perfil.html';
+        return;
+      }
+
+      document.getElementById('formLogin').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const errBox = document.getElementById('loginError');
+
+        const res = ARK.login(email, password);
+        if (!res.ok) {
+          errBox.textContent = res.error;
+          errBox.classList.add('visible');
+          return;
+        }
+
+        ARK.toast(`¡Bienvenido, ${res.user.nombre}!`);
+        const params = new URLSearchParams(location.search);
+        location.href = params.get('next') || 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>

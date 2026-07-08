@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arleking | Finalizar compra</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <div class="checkout-wrap">
+
+      <div class="checkout-form">
+        <h2>Datos de entrega</h2>
+        <form id="formCheckout" onsubmit="return false;">
+
+          <label>Nombre completo</label>
+          <input type="text" id="chkNombre" required>
+
+          <label>Teléfono</label>
+          <input type="tel" id="chkTelefono" required placeholder="6000-0000">
+
+          <label>Dirección</label>
+          <textarea id="chkDireccion" rows="2" required placeholder="Calle, casa/apto, barriada"></textarea>
+
+          <label>Provincia / Corregimiento</label>
+          <input type="text" id="chkCiudad" required placeholder="Ej: Arraiján, Panamá Oeste">
+
+          <label>Notas de entrega (opcional)</label>
+          <textarea id="chkNotas" rows="2" placeholder="Referencias, horario, etc."></textarea>
+
+          <h2 style="margin-top:26px;">Método de pago</h2>
+          <div class="metodo-pago">
+            <label id="labelYappy">
+              <input type="radio" name="metodoPago" value="Yappy" checked>
+              Yappy
+            </label>
+            <label id="labelTransferencia">
+              <input type="radio" name="metodoPago" value="Transferencia bancaria">
+              Transferencia bancaria
+            </label>
+          </div>
+
+          <div class="pago-info visible" id="infoYappy">
+            Envía el pago exacto al <b>+507 6000-0000</b> (Yappy Comercial Arleking) y anota abajo
+            el código de referencia que te aparece en la app.
+            <label style="margin-top:10px;">Código de referencia Yappy</label>
+            <input type="text" id="refYappy" placeholder="Ej: YP-123456">
+          </div>
+
+          <div class="pago-info" id="infoTransferencia">
+            Realiza la transferencia a: <b>Banco General</b>, cuenta de ahorros <b>04-72-88-XXXXXX</b>,
+            a nombre de <b>Arleking S.A.</b>
+            <label style="margin-top:10px;">N.º de referencia de la transferencia</label>
+            <input type="text" id="refTransferencia" placeholder="Ej: 998877">
+          </div>
+
+          <div class="error-msg" id="checkoutError"></div>
+
+          <button id="btnConfirmarPedido" style="width:100%; margin-top:22px;">Confirmar pedido</button>
+        </form>
+      </div>
+
+      <div class="checkout-resumen">
+        <h2>Resumen del pedido</h2>
+        <div id="resumenItems"></div>
+        <div class="linea-item total">
+          <span>Total</span><span id="resumenTotal">$0.00</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

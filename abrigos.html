@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arleking | Colección de Abrigos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="seccion">
+      <div class="seccion-titulo">
+        <h1>Colección de Abrigos</h1>
+        <h2>Explora nuestra colección completa de abrigos y hoodies ya diseñados, listos para comprar sin personalizar.</h2>
+      </div>
+      <div class="catalogo" id="catalogoAbrigos"></div>
+    </section>
+
+    <div class="publicar-cta" style="max-width:1200px;margin:0 auto 60px;">
+      <h2>¿Prefieres algo único?</h2>
+      <p>Crea tu propio abrigo, hoodie o sweater desde cero: elige color, talla, frase e imagen.</p>
+      <a href="personalizar.html" class="btn" style="text-decoration:none;">Ir a Personalizar</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      ARK.mountLayout('abrigos');
+      const productos = [...ARK.getProductsByCategoria('abrigo'), ...ARK.getProductsByCategoria('hoodie')];
+      ARK.renderCatalog(document.getElementById('catalogoAbrigos'), productos);
+    });
+  </script>
+</body>
+</html>
